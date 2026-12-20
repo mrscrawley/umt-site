@@ -210,3 +210,4 @@ section{padding:0 var(--pad);max-width:var(--max);margin:0 auto}
   .concept-flag{left:20px;transform:none}
 }
 @media (max-width:640px){.hero{overflow-x:clip}}
+.hero .lead{text-wrap:balance}
