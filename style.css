@@ -198,3 +198,15 @@ section{padding:0 var(--pad);max-width:var(--max);margin:0 auto}
   .tray{transition:none}
   *{scroll-behavior:auto}
 }
+
+/* первый экран целиком: заголовок, лоток и выбор цвета помещаются по высоте окна */
+@media (min-width:641px){
+  .hero{padding-top:clamp(92px,12.5svh,144px)}
+  .hero-text{gap:clamp(10px,1.8svh,22px)}
+  .hero .h-xl{font-size:clamp(46px,min(7.4vw,11.5svh),112px)}
+  .hero .lead{max-width:900px;font-size:clamp(16px,2.3svh,20px)}
+  .tray-wrap{width:clamp(420px,calc((100svh - 400px)*1.75),980px);max-width:100%}
+  .hero-cta{margin-top:24px}
+  .concept-flag{left:20px;transform:none}
+}
+@media (max-width:640px){.hero{overflow-x:clip}}
