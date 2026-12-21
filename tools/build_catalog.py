@@ -126,7 +126,7 @@ pl='<button type="button" data-cat="" aria-pressed="true" data-en="All">Все</
 head=I[:I.index('<link rel="preload"')]
 head=re.sub(r'<title>.*?</title>','<title>Каталог - ЮМТ-Индастри</title>',head);head=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="Каталог упаковки ЮМТ-Индастри: {total} позиций с размерами, объёмами и количеством в упаковке.">',head)
 open(R+'/catalog.html','w').write(f'''{head}<link rel="stylesheet" href="style.css?v={V}">
-<link rel="stylesheet" href="catalog.css?v={V}">
+<link rel="stylesheet" href="catalog.css?v=14">
 </head>
 <body class="p-cat">
 {hd}<main id="main">
@@ -144,7 +144,7 @@ open(R+'/catalog.html','w').write(f'''{head}<link rel="stylesheet" href="style.c
 </main>
 {ft}
 <script src="app.js?v={JV}"></script>
-<script src="catalog.js?v={V}"></script>
+<script src="catalog.js?v=14"></script>
 </body>
 </html>
 ''')

@@ -24,7 +24,7 @@ function apply(){
 }
 function pick(c){
   cat=c;pills.forEach(function(b){var on=b.dataset.cat===c;b.setAttribute('aria-pressed',on);
-    if(on)b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.offsetLeft-60,behavior:'smooth'})});
+    if(on)b.parentNode.scrollTo({left:b.offsetLeft-b.parentNode.offsetLeft-60})});
   apply();
 }
 function toTop(){var y=document.querySelector('.bar').parentNode.querySelector('.ch').offsetHeight-30;if(window.scrollY>y)window.scrollTo(0,y)}
