@@ -6,6 +6,7 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 var lang='ru';
 
 /* ---------- language ---------- */
+var saved=null;try{saved=localStorage.getItem('umt-lang')}catch(e){}
 var ruCache=new WeakMap();
 function setLang(l){
   lang=l;
@@ -16,7 +17,8 @@ function setLang(l){
   });
   document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
 }
-document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);try{localStorage.setItem('umt-lang',b.dataset.lang)}catch(e){}})});
+if(saved==='en')setLang('en');
 
 /* ---------- header / menu ---------- */
 var hdr=document.getElementById('hdr');
@@ -45,7 +47,12 @@ startAuto();
 reduce.addEventListener&&reduce.addEventListener('change',function(){reduce.matches?stopAuto():startAuto()});
 
 /* ---------- form stub ---------- */
-document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-ok').hidden=false});
+var form=document.getElementById('form');
+if(form)form.addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-ok').hidden=false});
+
+/* запрос цены из каталога: позиция сразу в комментарии */
+var item=new URLSearchParams(location.search).get('item'),msg=document.getElementById('form-msg');
+if(item&&msg)msg.value=item.slice(0,200);
 
 /* ---------- motion ---------- */
 if(window.gsap&&window.ScrollTrigger&&!reduce.matches){
@@ -60,6 +67,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce.matches){
       e.preventDefault();lenis.scrollTo(el,{offset:id==='#top'?0:-90});
     })});
   }
+  if(!document.querySelector('.hero'))return;
   /* hero intro */
   gsap.from('.hero-text > *',{y:30,opacity:0,duration:1.1,ease:'power3.out',stagger:.1});
   gsap.from('.tray-wrap',{y:60,opacity:0,scale:.94,duration:1.4,ease:'power3.out',delay:.25});

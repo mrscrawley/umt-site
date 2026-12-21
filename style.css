@@ -235,3 +235,5 @@ section{padding:0 var(--pad);max-width:var(--max);margin:0 auto}
   .map-osm{top:296px;bottom:auto}
   .ftr{margin-top:48px}.ftr-grid{gap:28px 20px}.ftr-brand,.ftr-nav{grid-column:1/-1}.ftr p{font-size:15px}
 }
+.cat-all{margin:32px 0 0;text-align:center}
+section[id]{scroll-margin-top:104px}
