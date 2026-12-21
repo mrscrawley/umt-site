@@ -211,3 +211,9 @@ section{padding:0 var(--pad);max-width:var(--max);margin:0 auto}
 }
 @media (max-width:640px){.hero{overflow-x:clip}}
 .hero .lead{text-wrap:balance}
+
+/* логотип */
+.brand{align-items:center;gap:10px}
+.brand img{display:block;height:36px;width:auto}
+.foot-brand{display:inline-flex;align-items:center;gap:20px}
+.foot-brand img{display:block;height:76px;width:auto}
