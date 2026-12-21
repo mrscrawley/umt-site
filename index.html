@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="media/tray-clear.jpg">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="preload" as="image" href="media/hero-clear.webp">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">К содержанию</a>
@@ -21,24 +21,24 @@
   <a class="brand" href="#top" aria-label="ЮМТ-Индастри"><img src="media/logo/umt-logo-short.svg" alt="" width="62" height="36"><span>индастри</span></a>
   <nav class="nav" aria-label="Разделы">
     <a href="#markets" data-en="Markets">Рынки</a>
-    <a href="#config" data-en="Configurator">Конфигуратор</a>
     <a href="#catalog" data-en="Products">Продукция</a>
     <a href="#services" data-en="Services">Услуги</a>
     <a href="#about" data-en="Company">Компания</a>
     <a href="#contacts" data-en="Contacts">Контакты</a>
   </nav>
+  <div class="hdr-end">
   <div class="lang" role="group" aria-label="Язык / Language">
     <button type="button" data-lang="ru" aria-pressed="true">RU</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
   <a class="btn btn-glass hdr-cta" href="#contacts" data-en="Price list">Прайс-лист</a>
+  </div>
   <button class="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Меню"><i></i><i></i></button>
 </header>
 
 <div class="mmenu" id="mmenu" hidden>
   <nav aria-label="Меню">
     <a href="#markets" data-en="Markets">Рынки</a>
-    <a href="#config" data-en="Configurator">Конфигуратор</a>
     <a href="#catalog" data-en="Products">Продукция</a>
     <a href="#services" data-en="Services">Услуги</a>
     <a href="#about" data-en="Company">Компания</a>
@@ -57,9 +57,9 @@
   </div>
   <div class="hero-stage" aria-live="polite">
     <div class="tray-wrap">
-      <img class="tray is-on" data-color="clear" src="media/tray-clear.jpg" width="1344" height="752" alt="Прозрачный лоток под запайку серии 187">
-      <img class="tray" data-color="white" src="media/tray-white.jpg" width="1344" height="752" alt="Белый лоток под запайку серии 187" loading="lazy">
-      <img class="tray" data-color="black" src="media/tray-black.jpg" width="1344" height="752" alt="Чёрный лоток под запайку серии 187" loading="lazy">
+      <img class="tray is-on" data-color="clear" src="media/hero-clear.webp" width="846" height="517" alt="Прозрачный лоток под запайку серии 187">
+      <img class="tray" data-color="white" src="media/hero-white.webp" width="846" height="517" alt="Белый лоток под запайку серии 187" loading="lazy">
+      <img class="tray" data-color="black" src="media/hero-black.webp" width="846" height="517" alt="Чёрный лоток под запайку серии 187" loading="lazy">
     </div>
     <div class="swatches" role="group" aria-label="Цвет лотка">
       <button type="button" data-color="clear" aria-pressed="true"><i class="dot dot-clear"></i><span data-en="Clear">Прозрачный</span></button>
@@ -69,7 +69,7 @@
     <p class="hero-note" data-en="Series 187 · 187×137 mm · in stock in three colours">Серия 187 · 187×137 мм · все три цвета на складе</p>
   </div>
   <div class="hero-cta">
-    <a class="btn btn-dark" href="#config" data-en="Build a set">Собрать комплект</a>
+    <a class="btn btn-dark" href="#contacts" data-en="Get the price list">Получить прайс-лист</a>
     <a class="btn btn-glass" href="#catalog" data-en="Catalogue">Каталог</a>
   </div>
 </section>
@@ -88,77 +88,25 @@
   </div>
   <div class="m-grid">
     <article class="m-card">
-      <div class="m-img"><img src="media/m-meat.jpg" width="1000" height="753" alt="Куриное филе в чёрном лотке под плёнкой" loading="lazy"></div>
+      <div class="m-img"><img src="media/m-meat-cut.webp" width="680" height="379" alt="Куриное филе в чёрном лотке под плёнкой" loading="lazy"></div>
       <h3 data-en="Meat and poultry">Мясо и птица</h3>
       <p data-en="Barrier PP+EVOH tray for MAP, absorbent pad sealed in at our plant.">Барьерный лоток ПП+EVOH для МАР, впитывающую салфетку впаиваем на производстве.</p>
     </article>
     <article class="m-card">
-      <div class="m-img"><img src="media/m-fish.jpg" width="1000" height="753" alt="Стейки лосося в белом лотке под плёнкой" loading="lazy"></div>
+      <div class="m-img"><img src="media/m-fish-cut.webp" width="668" height="406" alt="Стейки лосося в белом лотке под плёнкой" loading="lazy"></div>
       <h3 data-en="Fish and seafood">Рыба и морепродукты</h3>
       <p data-en="White and black trays that set off the colour of the fillet.">Белый и чёрный лотки, на которых цвет филе выглядит сочнее.</p>
     </article>
     <article class="m-card">
-      <div class="m-img"><img src="media/m-berry.jpg" width="1000" height="753" alt="Клубника и голубика в прозрачном лотке" loading="lazy"></div>
+      <div class="m-img"><img src="media/m-berry-cut.webp" width="639" height="362" alt="Клубника и голубика в прозрачном лотке" loading="lazy"></div>
       <h3 data-en="Berries and vegetables">Ягоды и овощи</h3>
       <p data-en="Clear trays and the new perforated berry container, model 188.">Прозрачные лотки и новый ягодный контейнер 188 с перфорацией.</p>
     </article>
     <article class="m-card">
-      <div class="m-img"><img src="media/m-salad.jpg" width="1000" height="753" alt="Салат в прозрачном лотке под плёнкой" loading="lazy"></div>
+      <div class="m-img"><img src="media/m-salad-cut.webp" width="655" height="382" alt="Салат в прозрачном лотке под плёнкой" loading="lazy"></div>
       <h3 data-en="Salads and ready meals">Салаты и готовая еда</h3>
       <p data-en="Trays with 50/50 divided bottom, lids, sauce cups and cutlery.">Лотки с дном 50/50, крышки, соусники и столовые приборы.</p>
     </article>
-  </div>
-</section>
-
-<section class="config" id="config">
-  <div class="sec-head">
-    <p class="eyebrow" data-en="Configurator">Конфигуратор</p>
-    <h2 class="h-l" data-en="Build a set in a minute">Соберите комплект за минуту</h2>
-    <p class="lead" data-en="Tray, film and sealer that fit each other. The list goes straight to a manager.">Тара, плёнка и запайщик, которые подходят друг к другу. Готовый список уходит менеджеру.</p>
-  </div>
-  <div class="cfg">
-    <div class="cfg-steps">
-      <fieldset class="step">
-        <legend><i>01</i><span data-en="Tray series">Серия лотка</span></legend>
-        <div class="chips" id="cfg-series"></div>
-      </fieldset>
-      <fieldset class="step">
-        <legend><i>02</i><span data-en="Size">Размер</span></legend>
-        <div class="chips" id="cfg-size"></div>
-      </fieldset>
-      <fieldset class="step">
-        <legend><i>03</i><span data-en="Colour and material">Цвет и материал</span></legend>
-        <div class="chips" id="cfg-color"></div>
-        <div class="chips" id="cfg-mat">
-          <button type="button" data-v="pp" aria-pressed="true">ПП</button>
-          <button type="button" data-v="evoh" aria-pressed="false" data-en="PP+EVOH+PP · MAP">ПП+EVOH+ПП · МАР</button>
-        </div>
-      </fieldset>
-      <fieldset class="step">
-        <legend><i>04</i><span data-en="Film and services">Плёнка и услуги</span></legend>
-        <div class="chips" id="cfg-extra">
-          <button type="button" data-v="film" aria-pressed="true" data-en="Sealing film">Плёнка для запайки</button>
-          <button type="button" data-v="pad" aria-pressed="false" data-en="Absorbent pad">Впитывающая салфетка</button>
-          <button type="button" data-v="label" aria-pressed="false" data-en="Labelling">Наклейка этикеток</button>
-        </div>
-      </fieldset>
-      <fieldset class="step">
-        <legend><i>05</i><span data-en="Sealing equipment">Оборудование для запайки</span></legend>
-        <div class="chips" id="cfg-eq">
-          <button type="button" data-v="none" aria-pressed="true" data-en="Already have">Уже есть</button>
-          <button type="button" data-v="hand" aria-pressed="false" data-en="Manual">Ручное</button>
-          <button type="button" data-v="semi" aria-pressed="false" data-en="Semi-automatic">Полуавтомат</button>
-          <button type="button" data-v="auto" aria-pressed="false" data-en="Automatic line">Автоматическая линия</button>
-        </div>
-      </fieldset>
-    </div>
-    <aside class="cfg-sum" aria-live="polite">
-      <div class="sum-img"><img id="sum-img" src="media/tray-clear.jpg" width="1344" height="752" alt=""></div>
-      <p class="sum-title" id="sum-title"></p>
-      <ul class="sum-list" id="sum-list"></ul>
-      <a class="btn btn-dark btn-wide" href="#contacts" id="sum-send" data-en="Send to a manager">Отправить менеджеру</a>
-      <p class="sum-note" data-en="Concept: nothing is sent.">Концепт: заявка никуда не уходит.</p>
-    </aside>
   </div>
 </section>
 
@@ -167,18 +115,18 @@
     <p class="eyebrow" data-en="Products">Продукция</p>
     <h2 class="h-l" data-en="Packaging and equipment">Упаковка и оборудование</h2>
   </div>
-  <ol class="cat-list">
-    <li><a href="#config"><i>01</i><span data-en="Sealable containers and trays">Контейнеры и лотки под запайку</span><em>ПП · ПП+EVOH</em></a></li>
-    <li><a href="#"><i>02</i><span data-en="Containers with lids">Контейнеры с крышкой</span><em data-en="Food service">Фастфуд</em></a></li>
-    <li><a href="#"><i>03</i><span data-en="Hinged-lid containers">Контейнеры с совмещённой крышкой</span><em data-en="Salads">Салаты</em></a></li>
-    <li><a href="#"><i>04</i><span data-en="PET cups (shaker)">Стаканы из ПЭТ (шейкер)</span><em data-en="Drinks">Напитки</em></a></li>
-    <li><a href="#"><i>05</i><span data-en="Jars for preserves and honey">Банки под пресервы и мёд</span><em data-en="Fish · honey">Рыба · мёд</em></a></li>
-    <li><a href="#"><i>06</i><span data-en="Sauce cups">Соусники</span><em data-en="Delivery">Доставка</em></a></li>
-    <li><a href="#"><i>07</i><span data-en="Cutlery">Столовые приборы</span><em data-en="Delivery">Доставка</em></a></li>
-    <li><a href="#"><i>08</i><span data-en="Sealing film">Плёнка для запайки</span><em data-en="Rolls">Рулон</em></a></li>
-    <li><a href="#"><i>09</i><span data-en="Absorbent pads">Влаговпитывающие салфетки</span><em data-en="Meat · poultry">Мясо · птица</em></a></li>
-    <li><a href="#"><i>10</i><span data-en="Sealing equipment">Оборудование для запайки</span><em data-en="Manual — automatic">Ручное — автомат</em></a></li>
-  </ol>
+  <ul class="cat-grid">
+    <li><a href="#contacts"><span class="cat-img"><img src="media/hero-black.webp" alt="" loading="lazy"></span><b data-en="Sealable containers and trays">Контейнеры и лотки под запайку</b><em data-en="PP and barrier PP+EVOH">ПП и барьерный ПП+EVOH</em></a></li>
+    <li><a href="#contacts"><span class="cat-img"><img src="media/c-lid.webp" alt="" loading="lazy"></span><b data-en="Containers with lids">Контейнеры с крышкой</b><em data-en="Food service">Фастфуд</em></a></li>
+    <li><a href="#contacts"><span class="cat-img"><img src="media/c-hinged.webp" alt="" loading="lazy"></span><b data-en="Hinged-lid containers">Контейнеры с совмещённой крышкой</b><em data-en="Salads">Салаты</em></a></li>
+    <li><a href="#contacts"><span class="cat-img"><img src="media/c-cup.webp" alt="" loading="lazy"></span><b data-en="PET cups (shaker)">Стаканы из ПЭТ (шейкер)</b><em data-en="Drinks">Напитки</em></a></li>
+    <li><a href="#contacts"><span class="cat-img"><img src="media/c-jar.webp" alt="" loading="lazy"></span><b data-en="Jars for preserves and honey">Банки под пресервы и мёд</b><em data-en="Fish, honey">Рыба, мёд</em></a></li>
+    <li><a href="#contacts"><span class="cat-img"><img src="media/c-sauce.webp" alt="" loading="lazy"></span><b data-en="Sauce cups">Соусники</b><em data-en="Delivery">Доставка</em></a></li>
+    <li><a href="#contacts"><span class="cat-img"><img src="media/c-cutlery.webp" alt="" loading="lazy"></span><b data-en="Cutlery">Столовые приборы</b><em data-en="Delivery">Доставка</em></a></li>
+    <li><a href="#contacts"><span class="cat-img"><img src="media/c-film.webp" alt="" loading="lazy"></span><b data-en="Sealing film">Плёнка для запайки</b><em data-en="Rolls">Рулоны</em></a></li>
+    <li><a href="#contacts"><span class="cat-img"><img src="media/c-pads.webp" alt="" loading="lazy"></span><b data-en="Absorbent pads">Влаговпитывающие салфетки</b><em data-en="Meat, poultry">Мясо, птица</em></a></li>
+    <li><a href="#contacts"><span class="cat-img"><img src="media/c-sealer.webp" alt="" loading="lazy"></span><b data-en="Sealing equipment">Оборудование для запайки</b><em data-en="Manual to automatic">От ручного до автомата</em></a></li>
+  </ul>
 </section>
 
 <section class="services" id="services">
@@ -205,18 +153,6 @@
     <li><b data-en="UMT Technology plant">Завод «ЮМТ Технология»</b><span data-en="Rostov Veliky, Yaroslavl region — expanding capacity in 2026">Ростов Великий, Ярославская область — расширяет мощности в 2026</span></li>
     <li><b data-en="Certificates">Сертификаты</b><span data-en="Quality management to ISO 9001:2015">Система менеджмента качества по ISO 9001:2015</span></li>
   </ul>
-</section>
-
-<section class="journal" id="journal">
-  <div class="sec-head">
-    <p class="eyebrow" data-en="Journal">Журнал</p>
-    <h2 class="h-l" data-en="News">Новости</h2>
-  </div>
-  <div class="j-grid">
-    <a class="j-card" href="#"><time datetime="2026-07-01">01.07.2026</time><span data-en="UMT Technology plant in Rostov Veliky expands capacity">Завод «ЮМТ Технология» в Ростове Великом расширяет мощности</span></a>
-    <a class="j-card" href="#"><time datetime="2026-04-01">01.04.2026</time><span data-en="Model 188 perforated berry containers launched">Запуск ягодных контейнеров 188 с перфорацией</span></a>
-    <a class="j-card" href="#"><time datetime="2025-05-17">17.05.2025</time><span data-en="«Ready solutions» conference with partners">Конференция «Готовые решения» с партнёрами</span></a>
-  </div>
 </section>
 
 <section class="contacts" id="contacts">
@@ -246,7 +182,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="data/series.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
