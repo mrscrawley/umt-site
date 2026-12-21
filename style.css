@@ -181,7 +181,7 @@ section{padding:0 var(--pad);max-width:var(--max);margin:0 auto}
 .cat-grid a{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 16px 24px;border-radius:var(--r);background:var(--glass);border:1px solid var(--glass-b);transition:background .35s}
 .cat-grid a:hover{background:rgba(255,255,255,.8)}
 .cat-img{position:relative;width:100%;aspect-ratio:1;margin-bottom:8px}
-.cat-img img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cat-img img{position:absolute;inset:-6%;width:112%;height:112%;max-width:none;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .cat-grid a:hover img{transform:scale(1.05)}
 .cat-grid b{font-size:17px;font-weight:500;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
 .cat-grid em{font-style:normal;font-size:14px;color:var(--mute);margin-top:auto}
