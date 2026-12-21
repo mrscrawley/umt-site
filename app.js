@@ -39,12 +39,7 @@ function showTray(c){
   trays.forEach(function(im){im.classList.toggle('is-on',im.dataset.color===c)});
   document.querySelectorAll('.swatches button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.color===c)});
 }
-document.querySelectorAll('.swatches button').forEach(function(b){b.addEventListener('click',function(){stopAuto();showTray(b.dataset.color)})});
-var autoT=null,order=['clear','white','black'],ai=0;
-function startAuto(){if(reduce.matches||autoT)return;autoT=setInterval(function(){ai=(ai+1)%3;showTray(order[ai])},3200)}
-function stopAuto(){clearInterval(autoT);autoT=null}
-startAuto();
-reduce.addEventListener&&reduce.addEventListener('change',function(){reduce.matches?stopAuto():startAuto()});
+document.querySelectorAll('.swatches button').forEach(function(b){b.addEventListener('click',function(){showTray(b.dataset.color)})});
 
 /* ---------- form stub ---------- */
 var form=document.getElementById('form');
