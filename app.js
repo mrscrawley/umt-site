@@ -63,7 +63,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce.matches){
   /* hero intro */
   gsap.from('.hero-text > *',{y:30,opacity:0,duration:1.1,ease:'power3.out',stagger:.1});
   gsap.from('.tray-wrap',{y:60,opacity:0,scale:.94,duration:1.4,ease:'power3.out',delay:.25});
-  gsap.from('.swatches,.hero-note,.hero-cta',{y:20,opacity:0,duration:1,ease:'power3.out',delay:.6,stagger:.08});
+  gsap.from('.swatches,.hero-cta',{y:20,opacity:0,duration:1,ease:'power3.out',delay:.6,stagger:.08});
   /* tray drifts with scroll */
   gsap.to('.tray-wrap',{yPercent:-10,scale:1.06,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   /* reveals */

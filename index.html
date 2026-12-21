@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="media/hero-clear-pp.webp">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">К содержанию</a>
@@ -66,7 +66,6 @@
       <button type="button" data-color="white" aria-pressed="false"><i class="dot dot-white"></i><span data-en="White">Белый</span></button>
       <button type="button" data-color="black" aria-pressed="false"><i class="dot dot-black"></i><span data-en="Black">Чёрный</span></button>
     </div>
-    <p class="hero-note" data-en="Series 187 · 187×137 mm · in stock in three colours">Серия 187 · 187×137 мм · все три цвета на складе</p>
   </div>
   <div class="hero-cta">
     <a class="btn btn-dark" href="#contacts" data-en="Get the price list">Получить прайс-лист</a>
@@ -172,16 +171,60 @@
   </form>
 </section>
 
+<section class="map" aria-label="Склад и офис на карте">
+  <picture>
+    <source media="(max-width:760px)" srcset="media/map/map-m.svg" width="760" height="560">
+    <img src="media/map/map.svg" width="1600" height="600" alt="Карта: склад и офис ЮМТ-Индастри, Нахабино, территория Отрадное, корпус 7" loading="lazy">
+  </picture>
+  <div class="map-card">
+    <h3 data-en="Warehouse and office">Склад и офис</h3>
+    <p data-en="Moscow region, Krasnogorsk district, Nakhabino, Otradnoye, bldg 7">МО, Красногорский р-н, пгт Нахабино, территория Отрадное, корпус 7</p>
+    <p class="map-note" data-en="Vehicle details are required in advance to enter.">Для въезда заранее пришлите данные по машине.</p>
+    <a class="btn btn-dark" href="https://yandex.ru/maps/?um=constructor%3Ac6a5a08005d493f51b304b958e1071751df850cb20d81b84e6b758faca7b26ca&amp;source=constructorLink" target="_blank" rel="noopener" data-en="Open in Yandex Maps">Открыть в Яндекс Картах</a>
+  </div>
+  <a class="map-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+</section>
+
 </main>
 
 <footer class="ftr">
-  <span class="foot-brand"><img src="media/logo/umt-logo.svg" alt="ЮМТ индастри" width="104" height="76">© ООО «ЮМТ-Индастри»</span>
-  <span data-en="Concept redesign · not the official website">Концепт редизайна · не официальный сайт</span>
+  <div class="ftr-grid">
+    <div class="ftr-brand">
+      <img src="media/logo/umt-logo.svg" alt="ЮМТ индастри" width="104" height="76">
+      <p data-en="Manufacturer of plastic food packaging">Производство пластиковой пищевой упаковки</p>
+    </div>
+    <div>
+      <h3 data-en="Phones">Телефоны</h3>
+      <p><a href="tel:+74959923812">+7 (495) 992-38-12</a><br><a href="tel:+74959923813">+7 (495) 992-38-13</a></p>
+      <h3>E-mail</h3>
+      <p><a href="mailto:info@umt-i.ru">info@umt-i.ru</a></p>
+    </div>
+    <div>
+      <h3 data-en="Warehouse hours">Часы работы склада</h3>
+      <p data-en="Daily, 8:00 to 19:00">Ежедневно с 8:00 до 19:00</p>
+      <h3 data-en="Social">Мы в сети</h3>
+      <p><a href="https://vk.com/public154049956" target="_blank" rel="noopener" data-en="VK">ВКонтакте</a></p>
+    </div>
+    <nav class="ftr-nav" aria-label="Разделы сайта">
+      <a href="#about" data-en="Company">О компании</a>
+      <a href="#catalog" data-en="Products">Продукция</a>
+      <a href="#services" data-en="Services">Услуги</a>
+      <a href="#contacts" data-en="Price list">Прайс-лист</a>
+      <a href="https://umt-i.ru/post/" target="_blank" rel="noopener" data-en="For suppliers">Поставщикам</a>
+      <a href="https://umt-i.ru/vacancy/" target="_blank" rel="noopener" data-en="Vacancies">Вакансии</a>
+      <a href="https://umt-i.ru/docs/" target="_blank" rel="noopener" data-en="Certificates">Сертификаты</a>
+      <a href="#contacts" data-en="Contacts">Контакты</a>
+    </nav>
+  </div>
+  <div class="ftr-end">
+    <span>© ООО «ЮМТ-Индастри»</span>
+    <span data-en="Concept redesign · not the official website">Концепт редизайна · не официальный сайт</span>
+  </div>
 </footer>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
