@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>ЮМТ-Индастри - лотки под запайку и упаковочные решения</title>
-<meta name="description" content="Лотки под запайку из полипропилена и барьерного ПП+EVOH, плёнка для запайки и оборудование. Прозрачный, белый, чёрный — на складе.">
+<meta name="description" content="Лотки под запайку из полипропилена и барьерного ПП+EVOH, плёнка для запайки и оборудование. Прозрачный, белый, чёрный - на складе.">
 <meta name="theme-color" content="#dadcdd">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="media/hero-black.webp">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="preload" as="image" href="media/seal/f001.webp?v=1" media="(min-width:901px)">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">К содержанию</a>
@@ -49,41 +49,26 @@
 
 <main id="main">
 
-<section class="hero" id="top">
-  <div class="hero-text">
-    <p class="eyebrow" data-en="Sealable trays · European standard sizes">Лотки под запайку · европейский стандарт</p>
-    <h1 class="h-xl" data-en="A tray to fit <br>your product">Лоток под ваш <br>продукт</h1>
-    <p class="lead" data-en="Choose the size, colour and material. Barrier trays for longer shelf life.">Размер, цвет и материал на выбор. Для долгого хранения - барьерный лоток.</p>
-  </div>
-  <div class="hero-stage" aria-live="polite">
-    <div class="tray-wrap">
-      <img class="tray" data-color="clear" src="media/hero-clear-pp.webp" width="846" height="517" alt="Прозрачный лоток под запайку серии 187" loading="lazy">
-      <img class="tray" data-color="white" src="media/hero-white.webp" width="846" height="517" alt="Белый лоток под запайку серии 187" loading="lazy">
-      <img class="tray is-on" data-color="black" src="media/hero-black.webp" width="846" height="517" alt="Чёрный лоток под запайку серии 187">
-    </div>
-  </div>
-  <div class="hero-row">
-    <div class="swatches" role="group" aria-label="Цвет лотка">
-      <button type="button" data-color="clear" aria-pressed="false"><i class="dot dot-clear"></i><span data-en="Clear">Прозрачный</span></button>
-      <button type="button" data-color="white" aria-pressed="false"><i class="dot dot-white"></i><span data-en="White">Белый</span></button>
-      <button type="button" data-color="black" aria-pressed="true"><i class="dot dot-black"></i><span data-en="Black">Чёрный</span></button>
-    </div>
-  <div class="hero-cta">
-    <a class="btn btn-dark" href="#contacts" data-en="Get the price list">Получить прайс-лист</a>
-    <a class="btn btn-glass" href="catalog.html" data-en="Catalogue">Каталог</a>
-  </div>
-  </div>
-</section>
-
+<div id="top"></div>
 <section class="seal" id="seal" aria-label="Лоток, продукт, плёнка">
   <div class="seal-pin">
     <canvas class="seal-cv" width="1280" height="720" aria-hidden="true"></canvas>
     <div class="seal-pics" aria-hidden="true"></div>
     <div class="seal-text">
-      <div class="seal-step is-on"><h2 class="h-l" data-en="Tray">Лоток</h2><p class="lead" data-en="18 series for sealing. Polypropylene or barrier PP+EVOH.">18 серий под запайку. Полипропилен или барьерный ПП+EVOH.</p></div>
+      <div class="seal-step seal-first is-on">
+        <p class="eyebrow" data-en="Sealable trays · European standard sizes">Лотки под запайку · европейский стандарт</p>
+        <h1 class="h-l" data-en="A tray to fit <br>your product">Лоток под <br>ваш продукт</h1>
+        <p class="lead" data-en="Choose the size, colour and material. Barrier trays for longer shelf life.">Размер, цвет и материал на выбор. Для долгого хранения - барьерный лоток.</p>
+        <div class="seal-cta">
+          <a class="btn btn-dark" href="#contacts" data-en="Get the price list">Получить прайс-лист</a>
+          <a class="btn btn-glass" href="catalog.html" data-en="Catalogue">Каталог</a>
+        </div>
+      </div>
       <div class="seal-step"><h2 class="h-l" data-en="Product">Продукт</h2><p class="lead" data-en="Meat, fish, berries, salads and ready meals. The size is matched to your portion.">Мясо, рыба, ягоды, салаты и готовая еда. Размер подбираем под вашу порцию.</p></div>
       <div class="seal-step"><h2 class="h-l" data-en="Film">Плёнка</h2><p class="lead" data-en="Sealed to the rim all the way round. The structure is matched to the tray material.">Запаивается к борту по всему контуру. Структуру подбираем под материал лотка.</p></div>
-      <div class="seal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="seal-bar" role="group" aria-label="Этапы">
+        <button type="button" data-en="Tray">Лоток</button><button type="button" data-en="Product">Продукт</button><button type="button" data-en="Film">Плёнка</button>
+      </div>
     </div>
   </div>
 </section>
@@ -262,6 +247,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
