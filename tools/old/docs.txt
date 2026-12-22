@@ -1,0 +1,146 @@
+<hr />
+<div class="content-page">
+  <table class="sertificats">
+    <tbody>
+      <tr>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Декларация о соответствии Таможенного союза на контейнеры</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/1/7/1/item_171/information_items_171.jpg" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/1/7/1/item_171/small_information_items_171.jpg" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/new2021/dic1.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Декларация о соответствии Таможенного союза на крышки</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/2/5/0/item_250/information_items_250.jpg" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/2/5/0/item_250/small_information_items_250.jpg" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/new2021/dic2.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Свид-во о гос. регистрации на полипропиленовые контейнеры</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/2/5/1/item_251/information_items_251.jpg" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/2/5/1/item_251/small_information_items_251.jpg" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/doc_3.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Свид-во о гос. регистрации на барьерные контейнеры</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/2/5/2/item_252/information_items_252.jpg" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/2/5/2/item_252/small_information_items_252.jpg" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/doc_4.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Письмо из ВНИМИ</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/2/5/3/item_253/information_items_253.jpg" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/2/5/3/item_253/small_information_items_253.jpg" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/doc_1.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Технические условия на крышки полипропиленовые</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/2/5/4/item_254/information_items_254.png" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/2/5/4/item_254/small_information_items_254.png" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/doc_6.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Специальная оценка условий труда</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/5/9/1/item_591/information_items_591.png" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/5/9/1/item_591/small_information_items_591.png" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/new2021/trud.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Технические условия на контейнеры полипропиленовые</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/2/5/5/item_255/information_items_255.png" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/2/5/5/item_255/small_information_items_255.png" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/new2021/doc_7.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Сертификат система менеджмента качества</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/6/3/9/item_639/information_items_639.jpg" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/6/3/9/item_639/small_information_items_639.jpg" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/new2021/urs_eng.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td width="213">
+          <p style="text-align: center;" class="cert_name">
+            <strong>Сертефикат Halal</strong>
+          </p>
+          <p style="text-align: center;" class="cert_img">
+            <a href="/upload/information_system_22/8/1/1/item_811/information_items_811.jpg" class="fancybox" rel="lightbox">
+              <img style="border: 1px solid #000;" src="/upload/information_system_22/8/1/1/item_811/small_information_items_811.jpg" alt="" />
+            </a>
+          </p>
+          <p style="text-align: center;">
+            <a href="/files/new2021/Halal.pdf" target="_blank">Скачать / распечатать</a>
+          </p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+				</div><!-- end content -->

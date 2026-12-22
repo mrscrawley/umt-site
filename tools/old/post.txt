@@ -1,0 +1,15 @@
+<hr class="bottom-space" />
+<p>Наши отношения с&nbsp;поставщиками основаны на&nbsp;деловой этике и&nbsp;контрактных обязательствах, при&nbsp;этом успех сотрудничества находится в&nbsp;прямой зависимости от&nbsp;возможностей партнера неукоснительно соблюдать выдвигаемые нами требования к&nbsp;качеству поставляемых товаров и&nbsp;надежности поставок.</p>
+<p>Мы заинтересованы в&nbsp;контактах с&nbsp;производителями и&nbsp;поставщиками следующих категорий товаров:</p>
+<ul>
+<li>Полипропилен;</li>
+<li>Многослойные ламинированные пленки для&nbsp;запайки ПП&nbsp;лотков;</li>
+<li>Красители и&nbsp;добавки для&nbsp;полипропилена;</li>
+<li>Упаковочные материалы, а&nbsp;именно: картонные короба, скотч, стрейч; п/э вкладыши;</li>
+<li>Влаговпитывающие вкладыши<span style="margin-right: 0.3em"> </span> <span style="margin-left: -0.3em">(салфетки</span>);</li>
+<li>Этикетки;</li>
+<li>Пленки для&nbsp;ламинации ПП&nbsp;ленты.</li>
+</ul>
+<p>Будем рады новым предложениям, просим направлять их&nbsp;на&nbsp;электронный адрес: <script type="text/javascript">//<![CDATA[
+function hostcmsEmail(c){return c.replace(/[a-zA-Z]/g, function (c){return String.fromCharCode((c <= "Z" ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c-26);})}document.write ('<a  href="mailto:' + hostcmsEmail('vasb@hzg&zqnfu;v.eh') + '" target="_blank">' + hostcmsEmail('vasb@hzg&zqnfu;v.eh') + '</a>');//]]>
+</script></p>				</div><!-- end content -->
