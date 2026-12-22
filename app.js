@@ -85,19 +85,20 @@ if(seal)(function(){
   function wallAt(i){for(var d=0;d<WN;d++){if(wall[i-d])return wall[i-d];if(wall[i+d])return wall[i+d]}}
   function part(i){return clamp((pos-STOPS[i-1])/(STOPS[i]-STOPS[i-1]))}
   function layer(im,s,x,y,al){cx.globalAlpha=al;cx.drawImage(im,x-640*s,y-360*s,1280*s,720*s);cx.globalAlpha=1}
+  var FOLD=.56; /* доля отрезка Барьер → Фасовка, за которую стенка складывается обратно в лоток */
   function draw(){
     var h=N/2,k=0,open=0,a,b=part(END),i;
-    for(i=1;i<=END;i++){if(pos>STOPS[i-1]+.05)k=i;fill(i,part(i))}
+    for(i=1;i<=END;i++){if(pos>STOPS[i-1]+(L&&i===2?.12:.05))k=i;fill(i,part(i))}
     show(k);fill(0,1);
     if(L){ /* раскрыться на слои, сложиться обратно, потом продукт */
-      open=pos<=STOPS[1]?part(1):1-clamp(part(2)/.36);a=clamp((part(2)-.36)/.64);
+      open=pos<=STOPS[1]?part(1):1-clamp(part(2)/FOLD);a=clamp((part(2)-FOLD)/(1-FOLD));open=open*open*(3-2*open);
       if(open!==wasOpen){
         seal.classList.toggle('is-open',open>0);
         tags.forEach(function(t,n){t.style.setProperty('--o',clamp((open-.8-n*.05)/.1).toFixed(2))});
         wasOpen=open;last=-1;
       }
       if(open>0&&fr[0]&&wallAt(0)){
-        var e=clamp(open/.72),g=clamp((open-.12)/.24);e=e*e*(3-2*e);last=-1;cx.clearRect(0,0,1280,720);
+        var e=clamp(open/.72),g=pos>STOPS[1]?clamp((open-.08)/.52):clamp((open-.12)/.24);e=e*e*(3-2*e);last=-1;cx.clearRect(0,0,1280,720);
         if(g<1)layer(fr[0],1-.06*g,640,360,1-g);
         layer(wallAt(Math.round(open*(WN-1))),.23+.43*e,640-85*e,588-208*e,clamp(open/.07));return;
       }
@@ -108,7 +109,11 @@ if(seal)(function(){
   /* кадры идут с ровной скоростью, как видео */
   function tick(t){
     var dt=Math.min(3,prevT?(t-prevT)/16.67:1),left=target-pos;prevT=t;
-    var v=Math.max(Math.abs(left)*.2,.0045)*dt;if(aim!==null)v=Math.min(v,(L?.0052:.0085)*dt);
+    var v=Math.max(Math.abs(left)*.2,.0045)*dt;
+    if(L){ /* складывание стенки идёт спокойнее, дальние прыжки по этапам - быстрее */
+      var m=pos>STOPS[1]&&pos<STOPS[2]?(pos<STOPS[1]+(STOPS[2]-STOPS[1])*FOLD?.0028:.0038):.0052;
+      v=Math.min(v,(Math.abs(left)>.4?m*2:m)*dt);
+    }else if(aim!==null)v=Math.min(v,.0085*dt);
     pos=Math.abs(left)<=v?target:pos+(left<0?-v:v);
     draw();
     if(pos!==target)requestAnimationFrame(tick);else{on=false;prevT=0}
