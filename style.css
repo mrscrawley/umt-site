@@ -329,3 +329,10 @@ section.row{max-width:none;padding:0;height:300vh;margin-top:60px}
 .lite .row-view{--k:1.05px}
 .lite .row-info b{font-size:18px}
 .lite .row-info{gap:8px;padding:0 var(--pad)}
+
+/* три цвета: зеркально - лотки слева, текст справа */
+#colours .band-pic{transform:scaleX(-1)}
+@media (min-width:1101px){
+  #colours .band-pic{left:calc(-9.5vw - max(0px,(100vw - var(--max))*.24))}
+  #colours .band-text{margin-left:auto;margin-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+}
