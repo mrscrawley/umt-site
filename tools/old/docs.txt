@@ -128,7 +128,7 @@
       <tr>
         <td width="213">
           <p style="text-align: center;" class="cert_name">
-            <strong>Сертефикат Halal</strong>
+            <strong>Сертификат Halal</strong>
           </p>
           <p style="text-align: center;" class="cert_img">
             <a href="/upload/information_system_22/8/1/1/item_811/information_items_811.jpg" class="fancybox" rel="lightbox">
