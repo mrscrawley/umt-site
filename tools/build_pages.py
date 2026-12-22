@@ -1,4 +1,4 @@
-"""Страницы из подвала: suppliers.html, vacancies.html, certificates.html.
+"""Страницы из подвала: company.html, suppliers.html, vacancies.html, certificates.html.
 Русские тексты берутся дословно из сохранённых страниц старого сайта (tools/old), шапка и подвал - из index.html."""
 import re,os,html
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));I=open(R+'/index.html').read()
@@ -18,11 +18,12 @@ def clean(s):
 def page(f,ru,en,desc,body):
   head=I[:I.index('<link rel="preload"')];head=re.sub(r'<title>.*?</title>',f'<title>{ru} - ЮМТ-Индастри</title>',head);head=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',head)
   foot=ft.replace(f'<a href="{f}"',f'<a href="{f}" aria-current="page"');assert foot!=ft,f
+  top=hd.replace(f'<a href="{f}"',f'<a href="{f}" aria-current="page"')
   open(f'{R}/{f}','w').write(f'''{head}<link rel="stylesheet" href="style.css?v={V}">
-<link rel="stylesheet" href="pages.css?v=2">
+<link rel="stylesheet" href="pages.css?v=3">
 </head>
 <body class="p-page">
-{hd}<main id="main">
+{top}<main id="main">
 <h1 class="h-l pg-h" id="top" data-en="{en}">{ru}</h1>
 {body}
 <div class="pg-cta"><h2 data-en="Ask us about packaging solutions">Обращайтесь за упаковочными решениями!</h2><a class="btn btn-dark" href="index.html#contacts" data-en="Leave a request">Оставить заявку</a></div>
@@ -71,4 +72,36 @@ for (n,i,f,d),en in zip(c,CE):
   f='docs/'+os.path.basename(f).replace('doc_1.pdf','doc_5.pdf');assert os.path.exists(R+'/'+f);n=clean(n)
   q+=f'<li><a href="{f}" target="_blank" rel="noopener"><span class="doc-img"><img src="media/docs/d-{i}.webp" width="480" height="679" alt="" loading="lazy"></span><b data-en="{en}">{n}</b><span class="doc-dl" data-en="Download / print">{clean(d)}</span></a></li>'
 page('certificates.html','Сертификаты','Certificates','Сертификаты, декларации и технические условия на упаковку ЮМТ-Индастри.',f'<ul class="docs">{q}</ul>')
+# о компании
+h=old('company');sp=lambda x:re.split(r'(?<=\.) (?=[А-Я])',x);a=ps(h);A=sp(a[0].replace('2008 году','2008\u00a0году'));B=sp(a[1]);C=sp(a[2])
+assert (len(a),len(A),len(B),len(C))==(14,6,5,3),(len(a),len(A),len(B),len(C))
+S=lambda ru,en:f'<span data-en="{e(en)}">{ru}</span>'
+AE=['Since its foundation in 2008, UMT-Industry has been and remains a company focused on making only high-quality, modern plastic food packaging.','The company specialises in packaging solutions for food products.',
+'We make various types of sealable trays and containers with lids, and offer our customers a wide choice of related consumables (absorbent pads, sealing films) and services (pad insertion, labelling).',
+'We also sell equipment for launching pilot projects or processing small volumes (manual and semi-automatic sealers).',
+'For customers who need automatic sealing lines we provide technical support and help choose equipment with the right output made by our partners.',
+'We give customers full advice on finding the best packaging solutions and also create custom packaging solutions.']
+BE=['The main purpose of our packaging is the safety, preservation and attractive look of food products.','The range of packaging made by the company is constantly expanding.','Investment in new products and in expanding production is one of our priorities.',
+'The plant has new first-class imported equipment with a high level of automation, which ensures product quality and high output.','Production and office staff pass certification every year and raise their professional level at specialised training.']
+CE2=['The key goal of the company is to maintain a high level of quality at every stage of the product life cycle and to steadily increase customer satisfaction.','The company runs a Quality Management System (QMS) to the international standard ISO 9001:2015, which keeps every process of the product life cycle under control, from incoming inspection of purchased materials to after-sales service.','The main goal of the company is achieved through:']
+DE=['a quality management system based on quality management principles and on quality control and management tools, and including advanced methods in quality management;','continuous improvement of all production processes;','constant growth of staff knowledge in quality;','systematic analysis of the root causes of nonconformities to prevent them from recurring.']
+FE='The key goal is achieved by involving all employees of the company in continuous quality improvement.'
+KE=[('For customers',['reliability','modern packaging','best quality','product safety']),('For suppliers',['long-term cooperation','meeting obligations','loyalty']),('For employees',['interesting work','material and moral satisfaction','confidence in the future','social security']),('For society',['tax contributions to the budget','new jobs','social responsibility'])]
+ul=re.findall(r'<ul>(.*?)</ul>',h,re.S);li=[[clean(x) for x in re.findall(r'<li>(.*?)</li>',u,re.S)] for u in ul];assert [len(x) for x in li]==[4,3,4,3,6]
+im=lambda *n:'<span class="co-img">'+''.join(f'<img src="media/{x}.webp" alt="" loading="lazy">' for x in n)+'</span>'
+co=''.join(f'<li>{g}{P(r,n)}</li>' for g,r,n in zip([im('m-meat-front','m-fish-front'),im('cat-sealer'),im('eq-261'),im('m-berry-grey','m-salad-grey')],A[2:],AE[2:]))
+nd=''
+for x in re.findall(r'<li>(<a.*?</a>)</li>',ul[4],re.S):
+  f='docs/'+os.path.basename(re.search(r'href="([^"]+)"',x)[1]);assert os.path.exists(R+'/'+f),f;t=clean(x);y=t[-4:]
+  n=('Summary of the special assessment of working conditions ' if 'svodnaya' in f else 'List of recommended measures to improve working conditions ')+y
+  nd+=f'<li><a href="{f}" target="_blank" rel="noopener"><span data-en="{n}">{t}</span><i>PDF</i></a></li>'
+page('company.html','О компании','Company','ЮМТ-Индастри: пластиковая пищевая упаковка с 2008 года, производство, качество и ценности компании.',
+ f'<section class="pg-first"><div class="sec-head"><h2 class="pg-say pg-wide" data-en="{e(AE[0])}">{A[0]}</h2>'+P(A[1],AE[1],' class="lead"')+f'</div><ul class="co">{co}</ul></section>'
+ +band('macro-film','Филе лосося в чёрном лотке под запаянной плёнкой, крупный план',f'<h2 class="co-say" data-en="{e(BE[0])}">{B[0]}</h2>')
+ +'<section class="pg-sup"><div class="pg-cols"><p>'+S(B[1],BE[1])+' '+S(B[2],BE[2])+'</p>'+P(B[3],BE[3])+P(B[4],BE[4])+'</div></section>'
+ +f'<section class="pg-sup"><div class="sec-head"><h2 class="pg-say pg-wide" data-en="{e(CE2[0])}">{C[0]}</h2>'+P(C[1],CE2[1],' class="lead"')+'</div><div class="job co-q"><h3 data-en="'+e(CE2[2])+'">'+C[2]+'</h3><ul>'
+ +''.join(f'<li data-en="{e(n)}">{r.lstrip("-")}</li>' for r,n in zip(a[3:7],DE))+'</ul></div>'+P(a[7],FE,' class="lead co-end"')+'</section>'
+ +f'<section class="pg-sup"><div class="sec-head"><h2 class="h-l" data-en="Our values:">{a[8]}</h2></div><div class="vals">'
+ +''.join(f'<div><h3 data-en="{k[0]}">{t}</h3><ul>'+''.join(f'<li data-en="{n}">{r}</li>' for r,n in zip(l,k[1]))+'</ul></div>' for t,l,k in zip(a[9:13],li,KE))+'</div></section>'
+ +f'<section class="pg-sup"><div class="sec-head"><h2 class="pg-say" data-en="Regulatory documents">{a[13]}</h2></div><ul class="nd">{nd}</ul></section>')
 print('ok')
