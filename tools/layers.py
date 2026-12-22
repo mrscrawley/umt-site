@@ -5,18 +5,6 @@ from PIL import Image,ImageFilter
 M='media/'
 def op(f):return Image.open(M+f).convert('RGBA')
 def bb(im):return im.split()[3].point(lambda v:255*(v>40)).getbbox()
-# --- слои: средний - прозрачный лоток с зелёным оттенком, в той же рамке, что и кадры сцены
-f1=op('seal/f001.webp');B=bb(f1);c=op('hero-clear-pp.webp');cb=bb(c);c=c.crop(cb).resize((B[2]-B[0],B[3]-B[1]),Image.LANCZOS)
-a=np.asarray(c).astype(float);L=a[...,:3].mean(2)/255
-lo,hi=np.percentile(L[a[...,3]>120],[3,97]);t=np.clip((L-lo)/(hi-lo),0,1)[...,None]
-rgb=np.array([70,132,52])*(1-t)+np.array([226,250,214])*t
-al=np.clip(a[...,3]*(.6+.4*t[...,0]),0,255)
-mid=Image.new('RGBA',(1280,720));mid.paste(Image.fromarray(np.dstack([rgb,al]).astype('uint8')),(B[0],B[1]));mid.save(M+'seal/layer-mid.webp',quality=88)
-# --- картинка слоёв для телефона
-W=Image.new('RGBA',(1280,720));s=.68;w,h=int(1280*s),int(720*s)
-for im,dy in((f1,122),(mid,0),(f1,-122)):
-    r=im.resize((w,h),Image.LANCZOS);l=Image.new('RGBA',W.size);l.paste(r,(int(640-640*s),int(405+dy-430*s)));W=Image.alpha_composite(W,l)
-W.resize((960,540),Image.LANCZOS).save(M+'seal/s-layers.webp',quality=86)
 # --- белый контейнер с прозрачной крышкой
 lid=op('cat-lid.webp').resize((1280,1280),Image.LANCZOS);lb=bb(lid);wt=op('hero-white.webp');wt=wt.crop(bb(wt))
 nw=int((lb[2]-lb[0])*.955);nh=int(nw*wt.height/wt.width);wt=wt.resize((nw,nh),Image.LANCZOS)

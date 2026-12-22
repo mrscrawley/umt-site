@@ -302,8 +302,9 @@ section.seal[data-layers]{height:400vh}
 .lite section.seal[data-layers]{height:380vh}
 .seal.is-open .seal-cv{-webkit-mask-image:none;mask-image:none}
 .seal-tags{position:absolute;left:66%;top:50%;width:min(178svh,88vw,1700px);aspect-ratio:16/9;transform:translate(-50%,-52%);pointer-events:none;list-style:none;margin:0;padding:0}
-.seal-tags li{position:absolute;left:69.5%;width:min(210px,16vw);padding-left:34px;font-size:14px;line-height:1.35;color:var(--mute);opacity:var(--o,0);transform:translateY(-10px)}
-.seal-tags li::before{content:"";position:absolute;left:0;top:10px;width:24px;height:1px;background:currentColor}
+.seal-tags{container-type:inline-size}
+.seal-tags li{position:absolute;left:70.5%;width:min(210px,15vw);font-size:14px;line-height:1.35;color:var(--mute);opacity:var(--o,0);transform:translateY(-10px)}
+.seal-tags li::before{content:"";position:absolute;right:calc(100% + 12px);top:10px;width:calc(var(--w)*1cqw);height:1px;background:currentColor}
 .seal-tags b{display:block;font-weight:500;font-size:16px;color:var(--ink)}
 .lite .seal-tags{display:none}
 

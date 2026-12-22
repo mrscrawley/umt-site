@@ -59,7 +59,7 @@ if(seal)(function(){
   if(lite){
     /* телефон: пять кадров с перетеканием, обычная прокрутка */
     var box=seal.querySelector('.seal-pics'),pics=[];
-    var set=L?['s1','s-layers','s2','s3','s4','s5']:['s1','s2','s3','s4','s5'],from=L?[0,.17,.4,.5,.72,.84]:[0,.2,.34,.6,.76],stage=L?[0,1,2,2,3,3]:[0,1,1,2,2];
+    var set=L?['s1','s-wall','s2','s3','s4','s5']:['s1','s2','s3','s4','s5'],from=L?[0,.17,.4,.5,.72,.84]:[0,.2,.34,.6,.76],stage=L?[0,1,2,2,3,3]:[0,1,1,2,2];
     set.forEach(function(n,i){var im=new Image();im.alt='';im.width=960;im.height=540;if(!i){im.className='is-on';im.src='media/seal/s1.webp'+V}box.appendChild(im);pics.push(im)});
     near(function(){pics.forEach(function(im,i){if(i)im.src='media/seal/'+set[i]+'.webp'+V})});
     var cur=0,onS=function(){
@@ -79,24 +79,27 @@ if(seal)(function(){
   /* сначала каждый восьмой кадр, потом остальные: сцена работает и на медленной сети */
   near(function(){[8,4,2,1].forEach(function(st){for(var i=0;i<N;i+=st)if(!load[i]){load[i]=1;if(i)load(i)}});if(!load[N-1]){load[N-1]=1;load(N-1)}});
   function pick(i){for(var d=0;d<N;d++){if(fr[i-d])return i-d;if(fr[i+d])return i+d}return -1}
-  var mid=null,tags=seal.querySelectorAll('.seal-tags li'),wasOpen=0;
-  if(L){mid=new Image();mid.onload=function(){last=-1;kick()};mid.src='media/seal/layer-mid.webp'+V}
+  var wall=[],WN=40,tags=seal.querySelectorAll('.seal-tags li'),wasOpen=0;
+  /* кусочек стенки: выходит из лотка, поворачивается срезом, край расходится на слои */
+  if(L)for(var wi=0;wi<WN;wi++)(function(i){var im=new Image();im.decoding='async';im.onload=function(){wall[i]=im;last=-1;kick()};im.src='media/wall/w'+('0'+i).slice(-2)+'.webp'+V})(wi);
+  function wallAt(i){for(var d=0;d<WN;d++){if(wall[i-d])return wall[i-d];if(wall[i+d])return wall[i+d]}}
   function part(i){return clamp((pos-STOPS[i-1])/(STOPS[i]-STOPS[i-1]))}
-  function layer(im,s,dy,al){cx.globalAlpha=al;cx.drawImage(im,640-640*s,430-430*s+dy,1280*s,720*s);cx.globalAlpha=1}
+  function layer(im,s,x,y,al){cx.globalAlpha=al;cx.drawImage(im,x-640*s,y-360*s,1280*s,720*s);cx.globalAlpha=1}
   function draw(){
     var h=N/2,k=0,open=0,a,b=part(END),i;
     for(i=1;i<=END;i++){if(pos>STOPS[i-1]+.05)k=i;fill(i,part(i))}
     show(k);fill(0,1);
     if(L){ /* раскрыться на слои, сложиться обратно, потом продукт */
-      open=pos<=STOPS[1]?part(1):1-clamp(part(2)/.36);open=open*open*(3-2*open);a=clamp((part(2)-.36)/.64);
+      open=pos<=STOPS[1]?part(1):1-clamp(part(2)/.36);a=clamp((part(2)-.36)/.64);
       if(open!==wasOpen){
         seal.classList.toggle('is-open',open>0);
-        tags.forEach(function(t,n){t.style.setProperty('--o',clamp((open-.55-n*.08)/.25).toFixed(2))});
+        tags.forEach(function(t,n){t.style.setProperty('--o',clamp((open-.8-n*.05)/.1).toFixed(2))});
         wasOpen=open;last=-1;
       }
-      if(open>0&&fr[0]&&mid.complete){
-        var s=1-.32*open,y=-25*open,d=122*open;last=-1;cx.clearRect(0,0,1280,720);
-        layer(fr[0],s,y+d,1);layer(mid,s,y,Math.min(1,open*4));layer(fr[0],s,y-d,1);return;
+      if(open>0&&fr[0]&&wallAt(0)){
+        var e=clamp(open/.72),g=clamp((open-.12)/.24);e=e*e*(3-2*e);last=-1;cx.clearRect(0,0,1280,720);
+        if(g<1)layer(fr[0],1-.06*g,640,360,1-g);
+        layer(wallAt(Math.round(open*(WN-1))),.23+.43*e,640-85*e,588-208*e,clamp(open/.07));return;
       }
     }else a=part(1);
     i=pick(Math.round(b>0?h-1+b*h:a*(h-1)));

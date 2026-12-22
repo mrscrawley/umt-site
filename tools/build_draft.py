@@ -7,12 +7,12 @@ def r(o,n):
     assert h.count(o)==1,(h.count(o),o[:80]);h=h.replace(o,n)
 r('<section class="seal" id="seal"','<section class="seal" id="seal" data-layers')
 i=h.index('<div class="seal-step"><h2')
-h=h[:i]+'<div class="seal-step"><h2 class="h-l" data-en="Barrier">Барьер</h2><p class="lead" data-en="For longer shelf life the tray is made of three layers. The middle one, EVOH, holds back oxygen.">Для долгого хранения лоток делают из трёх слоёв. Средний, EVOH, задерживает кислород.</p></div>\n      '+h[i:]
+h=h[:i]+'<div class="seal-step"><h2 class="h-l" data-en="Barrier">Барьер</h2><p class="lead" data-en="For longer shelf life the wall is made of three layers. The thin film inside, EVOH, holds back oxygen.">Для долгого хранения стенку делают из трёх слоёв. Тонкая плёнка внутри, EVOH, задерживает кислород.</p></div>\n      '+h[i:]
 r('<button type="button" data-en="Filling">','<button type="button" data-en="Barrier">Барьер</button><button type="button" data-en="Filling">')
 r('<div class="seal-text">','''<ul class="seal-tags">
-      <li style="top:39%"><b data-en="Polypropylene">Полипропилен</b><span data-en="faces the product">обращён к продукту</span></li>
-      <li style="top:56%"><b>EVOH</b><span data-en="holds back oxygen">задерживает кислород</span></li>
-      <li style="top:73%"><b data-en="Polypropylene">Полипропилен</b><span data-en="keeps the shape">держит форму</span></li>
+      <li style="top:29%;--w:8"><b data-en="Polypropylene">Полипропилен</b><span data-en="keeps the shape">держит форму</span></li>
+      <li style="top:41%;--w:2.6"><b>EVOH</b><span data-en="holds back oxygen">задерживает кислород</span></li>
+      <li style="top:60%;--w:1"><b data-en="Polypropylene">Полипропилен</b><span data-en="faces the product">обращён к продукту</span></li>
     </ul>
     <div class="seal-text">''')
 D={g['gid']:g for g in json.load(open('tools/catalog.json'))}
