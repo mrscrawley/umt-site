@@ -163,7 +163,7 @@ if(window.gsap&&window.ScrollTrigger&&!reduce.matches){
     gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
       var id=a.getAttribute('href');if(id.length<2)return;var el=document.querySelector(id);if(!el)return;
-      e.preventDefault();lenis.scrollTo(el,{offset:id==='#top'?0:-90});
+      e.preventDefault();if(id==='#top')lenis.scrollTo(0,{duration:1.2,force:true});else lenis.scrollTo(el,{offset:-90});
     })});
   }
   if(!seal)return;
