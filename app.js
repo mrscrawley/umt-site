@@ -44,7 +44,7 @@ if(item&&msg)msg.value=item.slice(0,200);
 /* ---------- сцена: лоток - продукт - плёнка ---------- */
 var seal=document.getElementById('seal'),startSeal=null;
 if(seal)(function(){
-  var N=120,V='?v=1',STOPS=[0,.49,.97],lite=reduce.matches||window.matchMedia('(max-width:900px),(pointer:coarse)').matches;
+  var N=120,V='?v=1',L=seal.hasAttribute('data-layers'),STOPS=L?[0,.3,.64,.97]:[0,.49,.97],END=STOPS.length-1,lite=reduce.matches||window.matchMedia('(max-width:900px),(pointer:coarse)').matches;
   doc.classList.toggle('lite',lite);
   var steps=seal.querySelectorAll('.seal-step'),bars=seal.querySelectorAll('.seal-bar button'),step=0;
   bars[0].classList.add('is-on');
@@ -59,15 +59,16 @@ if(seal)(function(){
   if(lite){
     /* телефон: пять кадров с перетеканием, обычная прокрутка */
     var box=seal.querySelector('.seal-pics'),pics=[];
-    [1,2,3,4,5].forEach(function(n,i){var im=new Image();im.alt='';im.width=960;im.height=540;if(!i){im.className='is-on';im.src='media/seal/s1.webp'+V}box.appendChild(im);pics.push(im)});
-    near(function(){pics.forEach(function(im,i){if(i)im.src='media/seal/s'+(i+1)+'.webp'+V})});
+    var set=L?['s1','s-layers','s2','s3','s4','s5']:['s1','s2','s3','s4','s5'],from=L?[0,.17,.4,.5,.72,.84]:[0,.2,.34,.6,.76],stage=L?[0,1,2,2,3,3]:[0,1,1,2,2];
+    set.forEach(function(n,i){var im=new Image();im.alt='';im.width=960;im.height=540;if(!i){im.className='is-on';im.src='media/seal/s1.webp'+V}box.appendChild(im);pics.push(im)});
+    near(function(){pics.forEach(function(im,i){if(i)im.src='media/seal/'+set[i]+'.webp'+V})});
     var cur=0,onS=function(){
-      var p=progress(),k=p<.2?0:p<.34?1:p<.6?2:p<.76?3:4;
-      show(k?k<3?1:2:0);[0,1,2].forEach(function(i){fill(i,i<=step?1:0)});
+      var p=progress(),k=0;from.forEach(function(v,i){if(p>=v)k=i});
+      show(stage[k]);bars.forEach(function(b,i){fill(i,i<=step?1:0)});
       if(k!==cur){pics[cur].classList.remove('is-on');cur=k;pics[k].classList.add('is-on')}
     };
     window.addEventListener('scroll',onS,{passive:true});onS();
-    bars.forEach(function(b,i){b.addEventListener('click',function(){window.scrollTo({top:yAt([0,.47,.95][i]),behavior:reduce.matches?'auto':'smooth'})})});
+    bars.forEach(function(b,i){b.addEventListener('click',function(){window.scrollTo({top:yAt((L?[0,.28,.6,.95]:[0,.47,.95])[i]),behavior:reduce.matches?'auto':'smooth'})})});
     return;
   }
 
@@ -78,16 +79,33 @@ if(seal)(function(){
   /* сначала каждый восьмой кадр, потом остальные: сцена работает и на медленной сети */
   near(function(){[8,4,2,1].forEach(function(st){for(var i=0;i<N;i+=st)if(!load[i]){load[i]=1;if(i)load(i)}});if(!load[N-1]){load[N-1]=1;load(N-1)}});
   function pick(i){for(var d=0;d<N;d++){if(fr[i-d])return i-d;if(fr[i+d])return i+d}return -1}
+  var mid=null,tags=seal.querySelectorAll('.seal-tags li'),wasOpen=0;
+  if(L){mid=new Image();mid.onload=function(){last=-1;kick()};mid.src='media/seal/layer-mid.webp'+V}
+  function part(i){return clamp((pos-STOPS[i-1])/(STOPS[i]-STOPS[i-1]))}
+  function layer(im,s,dy,al){cx.globalAlpha=al;cx.drawImage(im,640-640*s,430-430*s+dy,1280*s,720*s);cx.globalAlpha=1}
   function draw(){
-    var h=N/2,a=clamp(pos/STOPS[1]),b=clamp((pos-STOPS[1])/(STOPS[2]-STOPS[1]));
-    var i=pick(Math.round(pos<STOPS[1]?a*(h-1):h-1+b*h));
-    show(pos<.06?0:pos<STOPS[1]+.06?1:2);fill(0,1);fill(1,a);fill(2,b);
+    var h=N/2,k=0,open=0,a,b=part(END),i;
+    for(i=1;i<=END;i++){if(pos>STOPS[i-1]+.05)k=i;fill(i,part(i))}
+    show(k);fill(0,1);
+    if(L){ /* раскрыться на слои, сложиться обратно, потом продукт */
+      open=pos<=STOPS[1]?part(1):1-clamp(part(2)/.36);open=open*open*(3-2*open);a=clamp((part(2)-.36)/.64);
+      if(open!==wasOpen){
+        seal.classList.toggle('is-open',open>0);
+        tags.forEach(function(t,n){t.style.setProperty('--o',clamp((open-.55-n*.08)/.25).toFixed(2))});
+        wasOpen=open;last=-1;
+      }
+      if(open>0&&fr[0]&&mid.complete){
+        var s=1-.32*open,y=-25*open,d=122*open;last=-1;cx.clearRect(0,0,1280,720);
+        layer(fr[0],s,y+d,1);layer(mid,s,y,Math.min(1,open*4));layer(fr[0],s,y-d,1);return;
+      }
+    }else a=part(1);
+    i=pick(Math.round(b>0?h-1+b*h:a*(h-1)));
     if(i>=0&&i!==last){last=i;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(fr[i],0,0,cv.width,cv.height)}
   }
   /* кадры идут с ровной скоростью, как видео */
   function tick(t){
     var dt=Math.min(3,prevT?(t-prevT)/16.67:1),left=target-pos;prevT=t;
-    var v=Math.max(Math.abs(left)*.2,.0045)*dt;if(aim!==null)v=Math.min(v,.0085*dt);
+    var v=Math.max(Math.abs(left)*.2,.0045)*dt;if(aim!==null)v=Math.min(v,(L?.0052:.0085)*dt);
     pos=Math.abs(left)<=v?target:pos+(left<0?-v:v);
     draw();
     if(pos!==target)requestAnimationFrame(tick);else{on=false;prevT=0}
@@ -127,9 +145,9 @@ if(seal)(function(){
       var f=fromP,p0=progress(),p=Math.abs(acc)>range()*MIN?along(f,p0):p0;prevF=f;fromP=null;dir=0;acc=0;
       if(snapping)return;
       if(p0>=1||(p0<=0&&aim===null))return free();
-      if(p>STOPS[2]&&(f===null||f<=p))return free(); /* у нижнего края даём выйти */
+      if(p>STOPS[END]&&(f===null||f<=p))return free(); /* у нижнего края даём выйти */
       var k=choose(f,p);if(k<0||Math.abs(yAt(STOPS[k])-window.scrollY)<3)return free();
-      snapping=true;aim=STOPS[k];onScroll();toStop(k,.85);snapT=setTimeout(function(){snapping=false;free()},900);
+      snapping=true;aim=STOPS[k];onScroll();toStop(k,.85);snapT=setTimeout(function(){snapping=false;free()},L?1300:900);
     }
     /* жест ещё идёт, а направление уже ясно: картинка сразу едет к этапу */
     function lead(e){
@@ -148,8 +166,28 @@ if(seal)(function(){
     ['touchend','touchcancel'].forEach(function(n){window.addEventListener(n,function(){touching=false;arm()},{passive:true})});
     window.addEventListener('scroll',function(){if(!snapping&&!touching&&(byTouch||!lenis))arm()},{passive:true});
     window.addEventListener('keyup',arm);
-    bars.forEach(function(b,i){b.addEventListener('click',function(){clearTimeout(snapT);clearTimeout(idle);snapping=true;aim=STOPS[i];onScroll();toStop(i,1.1);snapT=setTimeout(function(){snapping=false;free()},1150)})});
+    bars.forEach(function(b,i){b.addEventListener('click',function(){clearTimeout(snapT);clearTimeout(idle);snapping=true;aim=STOPS[i];onScroll();toStop(i,1.1);snapT=setTimeout(function(){snapping=false;free()},L?2600:1150)})});
   };
+})();
+
+/* ---------- ряд размеров: лотки в одном масштабе ---------- */
+var row=document.getElementById('row');
+if(row)(function(){
+  var view=row.querySelector('.row-view'),line=row.querySelector('.row-line'),rule=row.querySelector('.row-rule'),li=line.querySelectorAll('li'),out=row.querySelectorAll('.row-info b'),cur=-1,lite=doc.classList.contains('lite');
+  function pickAt(x){
+    var best=0,d=1e9;li.forEach(function(el,i){var v=Math.abs(el.offsetLeft+el.offsetWidth/2-x);if(v<d){d=v;best=i}});
+    if(best===cur)return;cur=best;li.forEach(function(el,i){el.classList.toggle('is-on',i===best)});
+    var s=li[best].dataset;out[0].textContent=s.n;out[1].textContent=s.d;out[2].textContent=s.v;
+  }
+  function ends(){var a=li[0],b=li[li.length-1];return [a.offsetLeft+a.offsetWidth/2,b.offsetLeft+b.offsetWidth/2]}
+  function upd(){
+    var half=view.clientWidth/2;
+    if(lite){pickAt(view.scrollLeft+half);return}
+    var r=row.getBoundingClientRect(),p=Math.max(0,Math.min(1,(-r.top/(r.height-window.innerHeight)-.04)/.9)),e=ends(),x=e[0]+(e[1]-e[0])*p;
+    line.style.transform=rule.style.transform='translate3d('+(half-x).toFixed(1)+'px,0,0)';pickAt(x);
+  }
+  function size(){rule.style.width=line.offsetWidth+'px';if(lite&&cur<0)view.scrollLeft=ends()[0]-view.clientWidth/2;upd()}
+  (lite?view:window).addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',size);window.addEventListener('load',size);size();
 })();
 
 /* ---------- motion ---------- */
