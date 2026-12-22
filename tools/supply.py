@@ -1,5 +1,5 @@
 # blender -b -P tools/supply.py -- OUTDIR имя samples ширина
-# предметы для страницы «Поставщикам» в одном свете и ракурсе
+# предметы для страниц «Поставщикам» и «Услуги» (svcpad, svclab) в одном свете и ракурсе
 import bpy,sys,math,random
 import numpy as np
 from mathutils import Matrix,Vector
@@ -15,10 +15,10 @@ def pr(name,col,r=.4,coat=0,sss=0,tr=0,noise=0,nscale=60,sheen=0):
         b=n.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=noise;b.inputs['Distance'].default_value=.01
         n.links.new(t.outputs[0],b.inputs['Height']);n.links.new(b.outputs[0],I['Normal'])
     return m
-def film(name,tint,d=.12,rough=.05):
+def film(name,tint,d=.12,rough=.05,ior=1.7):
     m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree;n.nodes.clear();o=n.nodes.new('ShaderNodeOutputMaterial')
     t=n.nodes.new('ShaderNodeBsdfTransparent');t.inputs[0].default_value=(*tint,1);g=n.nodes.new('ShaderNodeBsdfGlossy');g.inputs['Roughness'].default_value=rough
-    fr=n.nodes.new('ShaderNodeFresnel');fr.inputs[0].default_value=1.7;a=n.nodes.new('ShaderNodeMixShader');b=n.nodes.new('ShaderNodeMixShader');b.inputs[0].default_value=d
+    fr=n.nodes.new('ShaderNodeFresnel');fr.inputs[0].default_value=ior;a=n.nodes.new('ShaderNodeMixShader');b=n.nodes.new('ShaderNodeMixShader');b.inputs[0].default_value=d
     df=n.nodes.new('ShaderNodeBsdfDiffuse');df.inputs[0].default_value=(.8,.84,.86,1)
     n.links.new(fr.outputs[0],a.inputs[0]);n.links.new(t.outputs[0],a.inputs[1]);n.links.new(g.outputs[0],a.inputs[2]);n.links.new(a.outputs[0],b.inputs[1]);n.links.new(df.outputs[0],b.inputs[2]);n.links.new(b.outputs[0],o.inputs[0]);return m
 def rings(name,c1,c2,scale=60):
@@ -101,6 +101,29 @@ def heap(me,c,R,H,g,layers=3):
         o=bpy.data.objects.new('g',random.choice(me));sc.collection.objects.link(o);flat=p[2]<g*.5;t=.25 if flat else 1
         o.matrix_world=Matrix.Translation((c[0]+p[0],c[1]+p[1],c[2]+p[2]))@Matrix.Rotation(random.uniform(-1,1)*t,4,'X')@Matrix.Rotation(random.uniform(-1,1)*t,4,'Y')@Matrix.Scale(g*random.uniform(.88,1.08),4)
     print('гранул',len(pts))
+def tray(L,W,H,mat,x=0,y=0):
+    # лоток: борт, рёбра по стенке, плоское дно
+    def ring(l,w,r,n=720,amp=0):
+        P=[];sx,sy=l/2-r,w/2-r;seg=[(2*sy,'E'),(math.pi*r/2,0),(2*sx,'N'),(math.pi*r/2,1),(2*sy,'W'),(math.pi*r/2,2),(2*sx,'S'),(math.pi*r/2,3)];tot=sum(a for a,_ in seg)
+        cs=[(sx,sy),(-sx,sy),(-sx,-sy),(sx,-sy)];st={'E':((l/2,-sy),(0,1),(1,0)),'N':((sx,w/2),(-1,0),(0,1)),'W':((-l/2,sy),(0,-1),(-1,0)),'S':((-sx,-w/2),(1,0),(0,-1))}
+        # одинаковое число точек на каждом участке, чтобы рёбра шли ровно сверху вниз
+        for a,k in seg:
+            m=round(((W if k in('E','W') else L)-.38)/.115) if isinstance(k,str) else 0;c0={'E':126,'W':126,'N':194,'S':194}.get(k,20)
+            for i in range(c0):
+                u=a*i/c0
+                if m:
+                    o,d,nn=st[k];rb=amp*max(0,math.sin(math.pi*((i*m/c0)%1)))**.6;P.append((o[0]+d[0]*u-nn[0]*rb,o[1]+d[1]*u-nn[1]*rb))
+                else:
+                    t=k*math.pi/2+u/r;c=cs[k];P.append((c[0]+r*math.cos(t),c[1]+r*math.sin(t)))
+        return P
+    dr=.17;R=[(L+.20,W+.20,.27,H-.055,0),(L+.20,W+.20,.27,H-.012,0),(L+.185,W+.185,.262,H,0),(L+.012,W+.012,.20,H,0),(L,W,.195,H-.012,0),(L-.02,W-.02,.19,H-.07,0),(L-.035,W-.035,.19,H-.10,.030)]
+    for k in range(1,9):f=k/8;R.append((L-.035-dr*f,W-.035-dr*f,.19,H-.10-(H-.17)*f,.030))
+    R+=[(L-.26,W-.26,.17,.03,.012),(L-.34,W-.34,.15,.012,0)];n=720;V=[];F=[]
+    for l,w,r,z,a in R:V+=[(px+x,py+y,z) for px,py in ring(l,w,r,n,a)]
+    for j in range(len(R)-1):
+        for i in range(n):F.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
+    F.append(tuple((len(R)-1)*n+i for i in range(n)));o=mesh('tray',V,F,[mat],split=0);m=o.modifiers.new('s','SOLIDIFY');m.thickness=.016;m.offset=-1
+    return ring
 white=lambda:pr('white',(.80,.81,.82),.45);kcore=lambda:pr('core',(.50,.40,.29),.8,noise=.2)
 BLK=(.011,.011,.012);GRN=(.060,.36,.018)
 el,az=24,-28
@@ -135,7 +158,7 @@ if NAME=='pack':
     tp=pr('tp',(.42,.27,.10),.12,1);ts=rings('ts',(.36,.23,.09),(.50,.33,.15),50)
     place(roll(.34,.235,.24,tp,ts,kcore(),0,.03),(.62,-1.12,.12),20,90)
     m=pr('f',(.66,.72,.76),.12,1);s=rings('s',(.55,.61,.65),(.82,.85,.87),50);place(roll(.23,.09,1.25,m,s,kcore(),.10,.03),(1.42,-.25,.725),0,90);az=-24;el=26
-if NAME=='pads':
+if NAME in('pads','svcpad'):
     # впитывающие вкладыши стопками
     def pad(L,W,x,y,z,mat,rot,top):
         T=Matrix.Translation((x,y,z))@Matrix.Rotation(rot,4,'Z');o=box(L,W,.052,mat,.024,4);o.matrix_world=T
@@ -148,10 +171,13 @@ if NAME=='pads':
             for j in range(ny-1):a=i*ny+j;F.append((a,a+ny,a+ny+1,a+1))
         o=mesh('top',V,F,[mat],split=0);o.matrix_world=T
     wm=pr('wp',(.83,.84,.85),.75,noise=.15,nscale=140);bm=pr('bp',(.02,.021,.023),.6,noise=.15,nscale=140)
-    for i in range(11):pad(1.55,1.05,random.uniform(-.012,.012),.0+random.uniform(-.012,.012),.03+i*.056,wm,random.uniform(-.012,.012),i==10)
-    for i in range(5):pad(1.55,1.05,.62+random.uniform(-.012,.012),-1.2+random.uniform(-.012,.012),.03+i*.056,bm,random.uniform(-.012,.012),i==4)
-    az=-26;el=32
-if NAME=='labels':
+    if NAME=='pads':
+        for i in range(11):pad(1.55,1.05,random.uniform(-.012,.012),.0+random.uniform(-.012,.012),.03+i*.056,wm,random.uniform(-.012,.012),i==10)
+        for i in range(5):pad(1.55,1.05,.62+random.uniform(-.012,.012),-1.2+random.uniform(-.012,.012),.03+i*.056,bm,random.uniform(-.012,.012),i==4)
+        az=-26;el=32
+    else:
+        tray(2.1,1.5,.62,pr('tr',BLK,.24,.5));pad(1.52,.94,0,0,.055,wm,0,True);az=-26;el=42
+if NAME in('labels','svclab'):
     s=rings('s',(.60,.60,.58),(.86,.86,.85),60);paper=pr('paper',(.62,.60,.55),.35,.3);lab=pr('lab',(.86,.87,.88),.35,.3);gr=pr('gg',GRN,.35,.3);ink=pr('ink',(.05,.052,.055),.4)
     place(roll(.60,.24,.86,paper,s,kcore(),0,.04),(0,0,.60))
     R=.604;arc=[(R*math.sin(t),.60+R*math.cos(t)) for t in np.linspace(-1.2,1.05,80)];x0,z0=arc[-1];d=math.tan(1.05);x1=1.7
@@ -174,6 +200,12 @@ if NAME=='labels':
         patch(u,u+.58,-.37,.37,lab,.007,.06);patch(u+.07,u+.15,-.30,.30,gr,.010,.02)
         patch(u+.24,u+.275,-.30,.12,ink,.010,.008);patch(u+.33,u+.355,-.30,.24,ink,.010,.006);patch(u+.41,u+.435,-.30,.02,ink,.010,.006);u+=.66
     az=-36;el=30
+    if NAME=='svclab':
+        # запаянный лоток с этикеткой перед рулоном
+        tx,ty=1.0,-1.75;rg=tray(2.0,1.4,.58,pr('tr',BLK,.24,.5),tx,ty);P=rg(2.16,1.56,.25)
+        mesh('lid',[(a+tx,b+ty,.586) for a,b in P],[tuple(range(len(P)))],[film('fl2',(.97,.98,.99),.012,.02,1.35)],split=0)
+        def flat(l,w,r,cx,cy,z,mat):Q=rg(l,w,r);mesh('fl',[(a+tx+cx,b+ty+cy,z) for a,b in Q],[tuple(range(len(Q)))],[mat],split=0)
+        flat(1.05,.74,.06,0,0,.592,lab);flat(.86,.13,.02,0,.21,.595,gr);flat(.6,.05,.01,-.13,.03,.595,ink);flat(.74,.035,.01,-.06,-.09,.595,ink);flat(.45,.035,.01,-.205,-.19,.595,ink);az=-30;el=38
 def area(loc,size,sy,e,tgt=(0,0,.4)):
     L=bpy.data.lights.new('l','AREA');L.shape='RECTANGLE';L.size=size;L.size_y=sy;L.energy=e;o=bpy.data.objects.new('l',L);o.location=loc
     o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler();sc.collection.objects.link(o)

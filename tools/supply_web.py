@@ -2,7 +2,7 @@
 import sys,os
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/media/sup';os.makedirs(R,exist_ok=True)
-for n in 'pp film dye pack pads labels lam'.split():
+for n in 'pp film dye pack pads labels lam svcpad svclab'.split():
   f=f'{sys.argv[1]}/{n}.png'
   if not os.path.exists(f):print('нет',n);continue
   m=Image.open(f).convert('RGBA');m=m.crop(m.getchannel('A').point(lambda v:255 if v>8 else 0).getbbox());k=min(1160/m.width,860/m.height);m=m.resize((round(m.width*k),round(m.height*k)),Image.LANCZOS)

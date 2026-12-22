@@ -1,4 +1,4 @@
-"""Страницы из подвала: company.html, suppliers.html, vacancies.html, certificates.html.
+"""Страницы из подвала: company.html, services.html, suppliers.html, vacancies.html, certificates.html.
 Русские тексты берутся дословно из сохранённых страниц старого сайта (tools/old), шапка и подвал - из index.html."""
 import re,os,html
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));I=open(R+'/index.html').read()
@@ -20,7 +20,7 @@ def page(f,ru,en,desc,body):
   foot=ft.replace(f'<a href="{f}"',f'<a href="{f}" aria-current="page"');assert foot!=ft,f
   top=hd.replace(f'<a href="{f}"',f'<a href="{f}" aria-current="page"')
   open(f'{R}/{f}','w').write(f'''{head}<link rel="stylesheet" href="style.css?v={V}">
-<link rel="stylesheet" href="pages.css?v=3">
+<link rel="stylesheet" href="pages.css?v=4">
 </head>
 <body class="p-page">
 {top}<main id="main">
@@ -104,4 +104,31 @@ page('company.html','О компании','Company','ЮМТ-Индастри: п
  +f'<section class="pg-sup"><div class="sec-head"><h2 class="h-l" data-en="Our values:">{a[8]}</h2></div><div class="vals">'
  +''.join(f'<div><h3 data-en="{k[0]}">{t}</h3><ul>'+''.join(f'<li data-en="{n}">{r}</li>' for r,n in zip(l,k[1]))+'</ul></div>' for t,l,k in zip(a[9:13],li,KE))+'</div></section>'
  +f'<section class="pg-sup"><div class="sec-head"><h2 class="pg-say" data-en="Regulatory documents">{a[13]}</h2></div><ul class="nd">{nd}</ul></section>')
+# услуги: на старом сайте отдельной страницы нет, фразы собраны из /assortment/salfetki, /assortment/packing-solutions, /sale-rent, /company
+nb=lambda x:re.sub(r'(?<![А-Яа-яёЁ])([А-Яа-яёЁ]{1,2}|для|под|или|его|при) (?=\S)','\\1\u00a0',x)
+def T(ru,en,t='p',c=''):
+  ru=nb(ru).replace(' шт','\u00a0шт');return f'<{t}{c} data-en="{e(en)}">{ru}</{t}>'
+UL=lambda x:'<ul>'+''.join(T(r,n,'li') for r,n in x)+'</ul>'
+def sv(i,img,alt,inner):return f'<section class="sv" id="{i}"><div class="sv-pic"><img src="media/sup/{img}.webp" width="1200" height="900" alt="{alt}" loading="lazy"></div><div class="sv-text">{inner}</div></section>'
+G=[('Полностью готовый к работе продукт','A product fully ready for work'),('Уменьшение ручного труда на производстве по вкладыванию салфетки в лоток','Less manual work placing pads into trays'),('Увеличение производительности труда','Higher labour productivity'),('Экономия площади для хранения салфеток','Less storage space for pads'),('Экономия расходов на логистику','Lower logistics costs'),
+('Презентабельный вид упаковки, положение вкладыша в контейнере строго зафиксировано, не меняет положение при транспортировке','Presentable packaging: the pad is firmly fixed in the container and does not move in transit'),('Ваша упаковка всегда будет выгодно выделяться на прилавках розничных сетей, а салфетка всегда будет находиться между лотком и продуктом','Your packaging always stands out on retail shelves, and the pad always stays between the tray and the product')]
+ST=[('cat-tray-black','Лоток','Tray','Реализация проекта по запайке Вашего продукта всегда начинается с выбора основного расходного материала, а именно – контейнера под запайку.','A sealing project for your product always starts with choosing the main consumable: the sealable container.'),
+('eq-260','Оборудование','Equipment','Исходя из Ваших предпочтений по лотку уже подбирается оборудование, которое способно упаковывать нужное количество контейнеров.','Based on the tray you prefer, we select equipment able to pack the number of containers you need.'),
+('sup/film','Плёнка','Film','Следующим шагом является подбор верхней, укрывной пленки и разработка ее дизайна.','The next step is selecting the top covering film and developing its design.')]
+IN=[('Полуавтоматический запайщик лотков Тайваньского производства с производительностью (в зависимости от размера контейнера) от 10 до 20 лотков в минуту','Semi-automatic tray sealer made in Taiwan, 10 to 20 trays per minute depending on container size'),('Матрица для запайки под контейнеры на выбор: 142*92, 136*136, 205*160, 325*265 – гастроемкость'.replace('*','×'),'Sealing die for a container of your choice: 142×92, 136×136, 205×160, 325×265 (gastronorm)'),('Датчик фотометки. Позволяет запаивать контейнеры пленкой с полноцветной печатью','Photo-mark sensor: seals containers with full-colour printed film'),('Датчик присутствия лотка в матрице. Позволяет работать в автоматическом режиме, не нажимая на кнопку старт, для старта цикла','Tray sensor in the die: automatic operation without pressing the start button'),('Лотки под запайку от 140 до 780 шт в зависимости от выбранного Вами размера','140 to 780 sealable trays, depending on the size you choose'),('Пленка для запайки лотков (1 ролик)','Tray sealing film (1 roll)')]
+AD=[('Функция газозамещения. Замещение среды внутри контейнера на инертный газ с целью увеличения срока годности','Gas flushing: inert gas replaces the air in the container to extend shelf life'),('Доставка до дверей','Door-to-door delivery'),('Запуск оборудования на вашем производстве','Equipment start-up at your site'),('Сменная матрица для запайки контейнера с другим периметром','Interchangeable die for a container with a different perimeter'),('Датировщик. Позволяет ставить дату производства в автоматическом режиме','Date coder: applies the production date automatically'),('Компрессор','Compressor'),('Инертный газ','Inert gas')]
+EQ=[('cat-sealer','Ручные запайщики','Manual sealers','С вырубкой пленки по контуру лотка – позволяет быстро произвести запайку и получить упаковку товарного вида.','With film cutting along the tray edge: quick sealing and retail-ready packaging.'),
+('eq-259','Полуавтоматические запайщики','Semi-automatic sealers','Отличаются простотой и удобством, предназначены для герметичной упаковки любых видов продукции с обрезкой пленки по контуру лотка.','Simple and convenient, for airtight packing of any product with film cut along the tray edge.'),
+('eq-261','Конвейерная линия','Conveyor line','Позволяет существенно увеличить производительность по запаиванию лотков по сравнению с полуавтоматическими запайщиками.','Greatly increases tray sealing output compared with semi-automatic sealers.')]
+tri=lambda X:'<ul class="co tri">'+''.join(f'<li>{im(i)}{T(r,n,"h3")}{T(p,pe)}</li>' for i,r,n,p,pe in X)+'</ul>'
+page('services.html','Услуги','Services','Услуги ЮМТ-Индастри: впайка салфеток, наклейка этикеток, подбор упаковочных решений и оборудование для запайки.',
+ '<div class="pg-in">'+T('Больше, чем упаковка','More than packaging','p',' class="lead"')+'</div>'
+ +sv('pads','svcpad','Чёрный лоток с впаянной влаговпитывающей салфеткой',T('Впайка салфеток','Pad sealing','h2',' class="h-l"')+T('За счет использования контейнеров с заранее впаянной салфеткой Вы получаете массу преимуществ:','Containers with a pre-sealed pad give you many advantages:','p',' class="lead"')+UL(G))
+ +sv('labels','svclab','Рулон этикеток и чёрный лоток под плёнкой с наклеенной этикеткой',T('Наклейка этикеток','Labelling','h2',' class="h-l"')+T('Сами наклеим ваши этикетки на тару перед отгрузкой.','We apply your labels at our site before shipping.','p',' class="lead"'))
+ +'<section class="pg-sup" id="solutions"><div class="sec-head">'+T('Подбор решения','Finding the solution','h2',' class="h-l"')+'</div>'+tri(ST)+'</section>'
+ +band('macro-ribs','Чёрный, белый и прозрачный лотки, крупный план',T('Мы оказываем всесторонние консультации клиентам по поиску лучших упаковочных решений, а также создаем индивидуальные решения в упаковке.','We give customers full advice on finding the best packaging solutions and also create custom packaging solutions.','h2',' class="co-say"'))
+ +'<section class="pg-sup" id="equipment"><div class="sec-head">'+T('Оборудование для запайки','Sealing equipment','h2',' class="h-l"')+T('Клиентам, которым необходимо подобрать автоматические линии для запайки, мы окажем техническую поддержку и поможем выбрать оптимальное по производительности оборудование производства наших партнеров.','For customers who need automatic sealing lines we provide technical support and help choose equipment with the right output made by our partners.','p',' class="lead"')+'</div>'+tri(EQ)
+ +'<p class="cat-all"><a class="btn btn-dark" href="catalog.html#equipment" data-en="Models in the catalogue">Модели в каталоге</a></p></section>'
+ +'<section class="pg-sup" id="startup"><div class="sec-head">'+T('Запуск пилотного проекта','Launching a pilot project','h2',' class="h-l"')+T('Промышленное оборудование, которое используется для запуска пилотных проектов или когда количество запаянных лотков в месяц не превышает 100 000 лотков. Прекрасно подходит для упаковки салатов и готовых обедов.','Industrial equipment for launching pilot projects or for volumes up to 100,000 sealed trays a month. Ideal for packing salads and ready meals.','p',' class="lead"')
+ +'</div><div class="job pair"><div>'+T('Включает:','Includes:','h3')+UL(IN)+'</div><div>'+T('Дополнительно:','Optional extras:','h3')+UL(AD)+'</div></div></section>')
 print('ok')
