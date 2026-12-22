@@ -275,8 +275,8 @@ section.seal{max-width:none;padding:0;height:380vh;margin-top:0}
 .seal-cv{position:absolute;left:64%;top:50%;width:min(178svh,88vw);height:auto;aspect-ratio:16/9;transform:translate(-50%,-52%);-webkit-mask-image:linear-gradient(#0000 13%,#000 27%);mask-image:linear-gradient(#0000 13%,#000 27%)}
 .seal-pics{display:none}
 .seal-text{position:absolute;left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));top:50%;width:min(360px,27vw);transform:translateY(-50%);min-height:280px}
-.seal-step{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:16px;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .7s cubic-bezier(.2,.7,.2,1)}
-.seal-step.is-on{opacity:1;transform:none;transition-delay:.12s}
+.seal-step{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:16px;opacity:0;transform:translateY(18px);transition:opacity .18s,transform 0s .18s}
+.seal-step.is-on{opacity:1;transform:none;transition:opacity .45s .2s,transform .7s .2s cubic-bezier(.2,.7,.2,1)}
 .seal-step .h-l{font-size:clamp(40px,5vw,76px)}
 .seal-bar{position:absolute;left:0;bottom:0;display:flex;gap:8px;width:180px}
 .seal-bar i{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ink),var(--ink)) no-repeat 0 0/var(--p,0%) 100%,var(--line)}
